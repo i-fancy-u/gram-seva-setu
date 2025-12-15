@@ -1,0 +1,279 @@
+{
+  "pm_kisan": {
+    "9876543210": {
+      "beneficiary_name": "Ramesh Kumar",
+      "farmer_id": "RJ/JHU/001/2024/5678",
+      "bank_account": "SBI-***1234",
+      "last_payment": {
+        "installment": 14,
+        "amount": 2000,
+        "date": "2024-11-15",
+        "status": "SUCCESS",
+        "utr_number": "PMKIS2024001234"
+      },
+      "next_payment": {
+        "installment": 15,
+        "amount": 2000,
+        "expected_date": "2025-02-15"
+      },
+      "total_received": 28000,
+      "enrollment_date": "2019-02-01"
+    },
+    "8765432109": {
+      "beneficiary_name": "Suresh Patil",
+      "farmer_id": "MH/PAR/042/2024/9876",
+      "bank_account": "BOI-***5678",
+      "last_payment": {
+        "installment": 14,
+        "amount": 2000,
+        "date": "2024-11-20",
+        "status": "SUCCESS",
+        "utr_number": "PMKIS2024005432"
+      },
+      "next_payment": {
+        "installment": 15,
+        "amount": 2000,
+        "expected_date": "2025-02-20"
+      },
+      "total_received": 28000,
+      "enrollment_date": "2019-03-15"
+    },
+    "9123456780": {
+      "beneficiary_name": "Ravi Sharma",
+      "farmer_id": "JH/RAN/089/2024/5555",
+      "bank_account": "PNB-***9876",
+      "last_payment": {
+        "installment": 14,
+        "amount": 2000,
+        "date": "2024-11-10",
+        "status": "SUCCESS",
+        "utr_number": "PMKIS2024007890"
+      },
+      "next_payment": {
+        "installment": 15,
+        "amount": 2000,
+        "expected_date": "2025-02-10"
+      },
+      "total_received": 28000,
+      "enrollment_date": "2019-05-20"
+    }
+  },
+  
+  "land_records": {
+    "9876543210": {
+      "owner_name": "Ramesh Kumar",
+      "survey_number": "123/4-A",
+      "area_acres": 2.5,
+      "area_hectares": 1.01,
+      "village": "Pilani",
+      "tehsil": "Pilani",
+      "district": "Jhunjhunu",
+      "state": "Rajasthan",
+      "land_type": "Agricultural",
+      "irrigation": "Rainfed",
+      "title_status": "Clear Title",
+      "mutation_date": "2015-08-20",
+      "last_updated": "2024-01-10"
+    },
+    "8765432109": {
+      "owner_name": "Suresh Patil",
+      "survey_number": "456/7-B",
+      "area_acres": 3.75,
+      "area_hectares": 1.52,
+      "village": "Parbhani",
+      "tehsil": "Parbhani",
+      "district": "Parbhani",
+      "state": "Maharashtra",
+      "land_type": "Agricultural",
+      "irrigation": "Canal",
+      "title_status": "Clear Title",
+      "mutation_date": "2018-03-15",
+      "last_updated": "2024-03-05"
+    },
+    "9123456780": {
+      "owner_name": "Ravi Sharma",
+      "survey_number": "789/1-C",
+      "area_acres": 1.8,
+      "area_hectares": 0.73,
+      "village": "Ranchi",
+      "tehsil": "Ranchi",
+      "district": "Ranchi",
+      "state": "Jharkhand",
+      "land_type": "Agricultural",
+      "irrigation": "Well",
+      "title_status": "Clear Title",
+      "mutation_date": "2020-06-10",
+      "last_updated": "2024-05-01"
+    }
+  },
+  
+  "ration_card": {
+    "9988776655": {
+      "cardholder_name": "Sushila Devi",
+      "card_number": "JH-GUM-123456789",
+      "card_type": "Antyodaya (AAY)",
+      "family_members": 3,
+      "fps_name": "Fair Price Shop #42",
+      "fps_address": "Main Road, Gumla",
+      "monthly_quota": {
+        "rice_kg": 15,
+        "wheat_kg": 10,
+        "sugar_kg": 1
+      },
+      "last_collection": {
+        "date": "2024-12-01",
+        "rice_kg": 15,
+        "wheat_kg": 10,
+        "sugar_kg": 1
+      },
+      "next_collection_after": "2025-01-01",
+      "current_stock_status": {
+        "rice": "Available (200 kg)",
+        "wheat": "Available (150 kg)",
+        "sugar": "Low Stock (20 kg)"
+      }
+    },
+    "8765432109": {
+      "cardholder_name": "Suresh Patil",
+      "card_number": "MH-PAR-987654321",
+      "card_type": "Priority Household (PHH)",
+      "family_members": 5,
+      "fps_name": "Fair Price Shop #18",
+      "fps_address": "Gandhi Chowk, Parbhani",
+      "monthly_quota": {
+        "rice_kg": 25,
+        "wheat_kg": 15,
+        "sugar_kg": 2
+      },
+      "last_collection": {
+        "date": "2024-11-28",
+        "rice_kg": 25,
+        "wheat_kg": 15,
+        "sugar_kg": 2
+      },
+      "next_collection_after": "2024-12-28",
+      "current_stock_status": {
+        "rice": "Available (300 kg)",
+        "wheat": "Available (250 kg)",
+        "sugar": "Available (50 kg)"
+      }
+    },
+    "7654321098": {
+      "cardholder_name": "Lakshmi Bai",
+      "card_number": "MH-SOL-456789123",
+      "card_type": "Priority Household (PHH)",
+      "family_members": 4,
+      "fps_name": "Fair Price Shop #29",
+      "fps_address": "Market Area, Solapur",
+      "monthly_quota": {
+        "rice_kg": 20,
+        "wheat_kg": 12,
+        "sugar_kg": 1.5
+      },
+      "last_collection": {
+        "date": "2024-12-03",
+        "rice_kg": 20,
+        "wheat_kg": 12,
+        "sugar_kg": 1.5
+      },
+      "next_collection_after": "2025-01-03",
+      "current_stock_status": {
+        "rice": "Available (180 kg)",
+        "wheat": "Available (120 kg)",
+        "sugar": "Available (30 kg)"
+      }
+    }
+  },
+  
+  "pension": {
+    "9988776655": {
+      "beneficiary_name": "Sushila Devi",
+      "pension_type": "Old Age Pension",
+      "pension_id": "JH/OAP/2024/001234",
+      "monthly_amount": 1500,
+      "bank_account": "SBI-***6789",
+      "last_payment": {
+        "month": "December 2024",
+        "amount": 1500,
+        "date": "2024-12-01",
+        "status": "CREDITED",
+        "utr_number": "PENS2024001234"
+      },
+      "next_payment": {
+        "month": "January 2025",
+        "expected_date": "2025-01-01"
+      },
+      "total_received_this_year": 18000,
+      "enrollment_date": "2020-06-15"
+    },
+    "7654321098": {
+      "beneficiary_name": "Lakshmi Bai",
+      "pension_type": "Widow Pension",
+      "pension_id": "MH/WP/2024/004321",
+      "monthly_amount": 1200,
+      "bank_account": "BOI-***4567",
+      "last_payment": {
+        "month": "December 2024",
+        "amount": 1200,
+        "date": "2024-12-05",
+        "status": "CREDITED",
+        "utr_number": "PENS2024005678"
+      },
+      "next_payment": {
+        "month": "January 2025",
+        "expected_date": "2025-01-05"
+      },
+      "total_received_this_year": 14400,
+      "enrollment_date": "2021-03-10"
+    }
+  },
+  
+  "mgnrega": {
+    "9876543210": {
+      "worker_name": "Ramesh Kumar",
+      "job_card_number": "RJ/JHU/2024/001/5678",
+      "days_worked_this_year": 67,
+      "days_remaining": 33,
+      "wage_rate_per_day": 250,
+      "last_work": {
+        "project": "Village Road Construction",
+        "dates": "2024-11-20 to 2024-11-30",
+        "days_worked": 10,
+        "amount_earned": 2500,
+        "payment_status": "Pending",
+        "expected_payment_date": "2024-12-20"
+      },
+      "upcoming_work": {
+        "project": "Pond Excavation",
+        "start_date": "2024-12-18",
+        "location": "Pilani Panchayat",
+        "report_time": "7:00 AM"
+      },
+      "total_earned_this_year": 16750,
+      "bank_account": "SBI-***1234"
+    },
+    "9123456780": {
+      "worker_name": "Ravi Sharma",
+      "job_card_number": "JH/RAN/2024/089/5555",
+      "days_worked_this_year": 52,
+      "days_remaining": 48,
+      "wage_rate_per_day": 230,
+      "last_work": {
+        "project": "Drainage System Construction",
+        "dates": "2024-11-01 to 2024-11-15",
+        "days_worked": 14,
+        "amount_earned": 3220,
+        "payment_status": "Credited",
+        "payment_date": "2024-12-05"
+      },
+      "upcoming_work": {
+        "project": "Check Dam Construction",
+        "start_date": "2024-12-20",
+        "location": "Ranchi Block",
+        "report_time": "6:30 AM"
+      },
+      "total_earned_this_year": 11960,
+      "bank_account": "PNB-***9876"
+    }
+  }
+}

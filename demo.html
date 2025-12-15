@@ -1,0 +1,914 @@
+{% extends "base.html" %}
+
+{% block title %}Demo - Gram Seva Setu{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ============ DEMO PAGE LAYOUT ============ */
+    .demo-container {
+        padding: 60px 0;
+        background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+        min-height: 100vh;
+    }
+    
+    /* ============ PHONE SIMULATOR ============ */
+    .phone-simulator {
+        width: 380px;
+        height: 750px;
+        background: #1a1a1a;
+        border-radius: 40px;
+        padding: 20px;
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+        position: relative;
+        margin: 0 auto;
+        transition: all 0.3s ease;
+    }
+    
+    .phone-simulator:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* Phone notch */
+    .phone-notch {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 30px;
+        background: #1a1a1a;
+        border-radius: 0 0 20px 20px;
+        z-index: 10;
+    }
+    
+    /* Phone screen */
+    .phone-screen {
+        width: 100%;
+        height: 100%;
+        background: white;
+        border-radius: 30px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    /* Status bar */
+    .status-bar {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 12px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+    }
+    
+    .status-bar-left {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .status-bar-right {
+        display: flex;
+        gap: 8px;
+    }
+    
+    /* Screen content */
+    .screen-content {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        background: #f8f9fa;
+    }
+    
+    /* ============ LOGIN FORM ============ */
+    .login-form {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .login-form h3 {
+        color: #667eea;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        display: block;
+    }
+    
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        outline: none;
+    }
+    
+    .btn-login {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    /* ============ QUERY INTERFACE ============ */
+    .query-interface {
+        display: none;
+    }
+    
+    .query-interface.active {
+        display: block;
+    }
+    
+    .welcome-message {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    .welcome-message h4 {
+        margin: 0 0 5px 0;
+    }
+    
+    .welcome-message p {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 0.9rem;
+    }
+    
+    .language-selector {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .lang-btn {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid #e9ecef;
+        background: white;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+    }
+    
+    .lang-btn.active {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+    }
+    
+    .service-selector {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .service-selector h5 {
+        color: #667eea;
+        margin-bottom: 15px;
+    }
+    
+    .service-btn {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 10px;
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: left;
+        font-size: 0.95rem;
+    }
+    
+    .service-btn:hover {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+        transform: translateX(5px);
+    }
+    
+    .query-input-area {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .query-input {
+        width: 100%;
+        min-height: 80px;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 0.95rem;
+        resize: vertical;
+        font-family: inherit;
+    }
+    
+    .query-input:focus {
+        border-color: #667eea;
+        outline: none;
+    }
+    
+    .voice-indicator {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        margin: 10px 0;
+    }
+    
+    .voice-wave {
+        display: inline-block;
+        font-size: 2rem;
+        animation: wave 1s ease-in-out infinite;
+    }
+    
+    @keyframes wave {
+        0%, 100% { transform: scaleY(1); }
+        50% { transform: scaleY(1.5); }
+    }
+    
+    .btn-submit {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+    }
+    
+    .btn-submit:disabled {
+        background: #6b7280;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    /* ============ RESPONSE AREA ============ */
+    .response-area {
+        display: none;
+        margin-top: 20px;
+    }
+    
+    .response-area.show {
+        display: block;
+        animation: slideUp 0.5s ease;
+    }
+    
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .audio-player {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+    
+    .audio-controls {
+        margin-top: 15px;
+    }
+    
+    .btn-audio {
+        padding: 10px 25px;
+        background: white;
+        color: #667eea;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        margin: 0 5px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-audio:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+    }
+    
+    .sms-response {
+        background: white;
+        border: 2px solid #e9ecef;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+    }
+    
+    .sms-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e9ecef;
+    }
+    
+    .sms-header h5 {
+        margin: 0;
+        color: #667eea;
+    }
+    
+    .sms-char-count {
+        font-size: 0.85rem;
+        color: #6b7280;
+    }
+    
+    .sms-body {
+        font-family: 'Courier New', monospace;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #1f2937;
+        white-space: pre-wrap;
+    }
+    
+    .impact-metrics {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .metric-card {
+        flex: 1;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+    }
+    
+    .metric-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        display: block;
+    }
+    
+    .metric-label {
+        font-size: 0.75rem;
+        opacity: 0.9;
+    }
+    
+    /* ============ INFO PANEL ============ */
+    .info-panel {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .info-panel h3 {
+        color: #667eea;
+        margin-bottom: 20px;
+    }
+    
+    .demo-instructions {
+        background: #f8f9fa;
+        border-left: 4px solid #667eea;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+    }
+    
+    .demo-credentials {
+        background: #fff3cd;
+        border: 2px dashed #ffc107;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .demo-credentials h5 {
+        color: #856404;
+        margin-bottom: 15px;
+    }
+    
+    .credential-item {
+        font-family: 'Courier New', monospace;
+        font-size: 1.1rem;
+        margin: 8px 0;
+    }
+    
+    .sample-queries {
+        margin-top: 20px;
+    }
+    
+    .sample-query-btn {
+        display: block;
+        width: 100%;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+    
+    .sample-query-btn:hover {
+        background: #667eea;
+        color: white;
+        transform: translateX(5px);
+    }
+    
+    /* ============ LOADING SPINNER ============ */
+    .loading-spinner {
+        display: none;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #e9ecef;
+        border-top: 4px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 10px auto;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+        .phone-simulator {
+            width: 100%;
+            max-width: 380px;
+            height: auto;
+            min-height: 600px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="demo-container">
+    <div class="container">
+        <div class="row">
+            <!-- Phone Simulator Column -->
+            <div class="col-lg-6 mb-4">
+                <div class="phone-simulator">
+                    <div class="phone-notch"></div>
+                    <div class="phone-screen">
+                        <!-- Status Bar -->
+                        <div class="status-bar">
+                            <div class="status-bar-left">
+                                <span>9:41</span>
+                                <i class="bi bi-reception-4"></i>
+                            </div>
+                            <div class="status-bar-right">
+                                <i class="bi bi-wifi"></i>
+                                <i class="bi bi-battery-full"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Screen Content -->
+                        <div class="screen-content">
+                            <!-- Login Form -->
+                            <div id="login-form" class="login-form">
+                                <h3><i class="bi bi-phone-fill"></i> Gram Seva Setu</h3>
+                                <p class="text-muted text-center mb-4">Enter your credentials to access services</p>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Mobile Number</label>
+                                    <input type="tel" id="phone" class="form-control" placeholder="9876543210" maxlength="10">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">4-Digit PIN</label>
+                                    <input type="password" id="pin" class="form-control" placeholder="****" maxlength="4">
+                                </div>
+                                
+                                <button type="button" class="btn-login" onclick="handleLogin()">
+                                    <i class="bi bi-box-arrow-in-right"></i> Login
+                                </button>
+                                
+                                <div id="login-error" class="alert alert-danger mt-3" style="display: none;"></div>
+                            </div>
+                            
+                            <!-- Query Interface (Hidden initially) -->
+                            <div id="query-interface" class="query-interface">
+                                <!-- Welcome Message -->
+                                <div class="welcome-message">
+                                    <h4 id="welcome-name">Welcome!</h4>
+                                    <p>Select a service below</p>
+                                </div>
+                                
+                                <!-- Language Selector -->
+                                <div class="language-selector">
+                                    <button class="lang-btn active" data-lang="hi" onclick="selectLanguage('hi')">हिंदी</button>
+                                    <button class="lang-btn" data-lang="en" onclick="selectLanguage('en')">English</button>
+                                    <button class="lang-btn" data-lang="mr" onclick="selectLanguage('mr')">मराठी</button>
+                                </div>
+                                
+                                <!-- Service Selector -->
+                                <div class="service-selector">
+                                    <h5>Select Service:</h5>
+                                    <button class="service-btn" onclick="selectService('pm_kisan')">
+                                        <i class="bi bi-currency-rupee"></i> PM-KISAN Status
+                                    </button>
+                                    <button class="service-btn" onclick="selectService('land_records')">
+                                        <i class="bi bi-geo-alt-fill"></i> Land Records
+                                    </button>
+                                    <button class="service-btn" onclick="selectService('ration_card')">
+                                        <i class="bi bi-bag-fill"></i> Ration Card
+                                    </button>
+                                    <button class="service-btn" onclick="selectService('pension')">
+                                        <i class="bi bi-wallet2"></i> Pension Status
+                                    </button>
+                                    <button class="service-btn" onclick="selectService('mgnrega')">
+                                        <i class="bi bi-briefcase-fill"></i> MGNREGA Work
+                                    </button>
+                                    <button class="service-btn" onclick="selectService('water_complaint')">
+                                        <i class="bi bi-droplet-fill"></i> File Complaint
+                                    </button>
+                                </div>
+                                
+                                <!-- Query Input -->
+                                <div class="query-input-area">
+                                    <label class="form-label">Your Query (Voice Simulated):</label>
+                                    <textarea id="query-input" class="query-input" placeholder="Type your query here..."></textarea>
+                                    
+                                    <div class="voice-indicator" id="voice-indicator">
+                                        <div class="voice-wave">🎤 〰️〰️〰️</div>
+                                        <p>Listening...</p>
+                                    </div>
+                                    
+                                    <button class="btn-submit mt-3" onclick="submitQuery()" id="submit-btn">
+                                        <i class="bi bi-send-fill"></i> Send Query
+                                    </button>
+                                </div>
+                                
+                                <!-- Loading Spinner -->
+                                <div class="loading-spinner" id="loading-spinner">
+                                    <div class="spinner"></div>
+                                    <p>Processing your query...</p>
+                                </div>
+                                
+                                <!-- Response Area -->
+                                <div class="response-area" id="response-area">
+                                    <!-- Audio Player -->
+                                    <div class="audio-player">
+                                        <div>
+                                            <i class="bi bi-volume-up-fill" style="font-size: 2rem;"></i>
+                                            <p class="mt-2 mb-0">Voice Response</p>
+                                        </div>
+                                        <div class="audio-controls">
+                                            <audio id="audio-player" style="display: none;"></audio>
+                                            <button class="btn-audio" onclick="playAudio()">
+                                                <i class="bi bi-play-fill"></i> Play
+                                            </button>
+                                            <button class="btn-audio" onclick="pauseAudio()">
+                                                <i class="bi bi-pause-fill"></i> Pause
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- SMS Response -->
+                                    <div class="sms-response">
+                                        <div class="sms-header">
+                                            <h5><i class="bi bi-chat-left-text-fill"></i> SMS Response</h5>
+                                            <span class="sms-char-count" id="char-count">0/160</span>
+                                        </div>
+                                        <div class="sms-body" id="sms-body"></div>
+                                    </div>
+                                    
+                                    <!-- Impact Metrics -->
+                                    <div class="impact-metrics">
+                                        <div class="metric-card">
+                                            <span class="metric-value">₹<span id="cost-saved">400</span></span>
+                                            <span class="metric-label">Saved</span>
+                                        </div>
+                                        <div class="metric-card">
+                                            <span class="metric-value"><span id="time-saved">3</span>h</span>
+                                            <span class="metric-label">Time Saved</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Panel Column -->
+            <div class="col-lg-6">
+                <div class="info-panel">
+                    <h3><i class="bi bi-info-circle-fill"></i> How to Use</h3>
+                    
+                    <div class="demo-instructions">
+                        <h5><i class="bi bi-1-circle-fill"></i> Login</h5>
+                        <p>Use the demo credentials to login</p>
+                    </div>
+                    
+                    <div class="demo-instructions">
+                        <h5><i class="bi bi-2-circle-fill"></i> Select Service</h5>
+                        <p>Choose from PM-KISAN, Land Records, Pension, etc.</p>
+                    </div>
+                    
+                    <div class="demo-instructions">
+                        <h5><i class="bi bi-3-circle-fill"></i> Ask Your Question</h5>
+                        <p>Type or use sample queries below</p>
+                    </div>
+                    
+                    <div class="demo-instructions">
+                        <h5><i class="bi bi-4-circle-fill"></i> Get Response</h5>
+                        <p>Listen to voice + read SMS backup</p>
+                    </div>
+                    
+                    <div class="demo-credentials">
+                        <h5><i class="bi bi-key-fill"></i> Demo Credentials</h5>
+                        <div class="credential-item">
+                            <strong>Phone:</strong> 9876543210
+                        </div>
+                        <div class="credential-item">
+                            <strong>PIN:</strong> 1234
+                        </div>
+                    </div>
+                    
+                    <div class="sample-queries">
+                        <h5>Sample Queries:</h5>
+                        <button class="sample-query-btn" onclick="useSampleQuery('Mera PM-KISAN status kya hai?')">
+                            "Mera PM-KISAN status kya hai?"
+                        </button>
+                        <button class="sample-query-btn" onclick="useSampleQuery('Check my land records')">
+                            "Check my land records"
+                        </button>
+                        <button class="sample-query-btn" onclick="useSampleQuery('Pension kab aayegi?')">
+                            "Pension kab aayegi?"
+                        </button>
+                        <button class="sample-query-btn" onclick="useSampleQuery('Hamare gaon mein paani nahi aa raha')">
+                            "Hamare gaon mein paani nahi aa raha"
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentLanguage = 'hi';
+let currentService = null;
+let currentUser = null;
+
+// ============ LOGIN ============
+async function handleLogin() {
+    const phone = document.getElementById('phone').value;
+    const pin = document.getElementById('pin').value;
+    const errorDiv = document.getElementById('login-error');
+    
+    errorDiv.style.display = 'none';
+    
+    if (!phone || !pin) {
+        errorDiv.textContent = 'Please enter phone number and PIN';
+        errorDiv.style.display = 'block';
+        return;
+    }
+    
+    try {
+        const response = await fetch('/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `phone=${phone}&pin=${pin}`
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            currentUser = data.user;
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('query-interface').classList.add('active');
+            document.getElementById('welcome-name').textContent = `Welcome ${data.user.name}!`;
+        } else {
+            errorDiv.textContent = data.error || 'Invalid credentials';
+            errorDiv.style.display = 'block';
+        }
+    } catch (error) {
+        errorDiv.textContent = 'Connection error. Please try again.';
+        errorDiv.style.display = 'block';
+    }
+}
+
+// ============ LANGUAGE SELECTION ============
+function selectLanguage(lang) {
+    currentLanguage = lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+}
+
+// ============ SERVICE SELECTION ============
+function selectService(service) {
+    currentService = service;
+    
+    const queryInput = document.getElementById('query-input');
+    if (!queryInput) return;
+    
+    // Sample queries for each service in native scripts
+    const sampleQueries = {
+        'pm_kisan': {
+            'hi': 'मेरा पीएम-किसान स्टेटस क्या है?',
+            'en': 'What is my PM-KISAN status?',
+            'mr': 'माझा पीएम-किसान स्टेटस काय आहे?'
+        },
+        'land_records': {
+            'hi': 'मेरी जमीन का रिकॉर्ड दिखाओ',
+            'en': 'Show my land records',
+            'mr': 'माझा जमीन रेकॉर्ड दाखवा'
+        },
+        'ration_card': {
+            'hi': 'राशन कार्ड का स्टेटस',
+            'en': 'Ration card status',
+            'mr': 'रेशन कार्ड स्थिती'
+        },
+        'pension': {
+            'hi': 'मेरी पेंशन कब आएगी?',
+            'en': 'When will I get my pension?',
+            'mr': 'माझे पेन्शन कधी येईल?'
+        },
+        'mgnrega': {
+            'hi': 'मनरेगा का काम कब मिलेगा?',
+            'en': 'When will I get MGNREGA work?',
+            'mr': 'मनरेगा काम कधी मिळेल?'
+        },
+        'water_complaint': {
+            'hi': 'हमारे गाँव में पानी नहीं आ रहा',
+            'en': 'No water supply in our village',
+            'mr': 'आमच्या गावात पाणी येत नाही'
+        }
+    };
+    
+    const query = sampleQueries[service]?.[currentLanguage] || sampleQueries[service]?.['en'] || '';
+    queryInput.value = query;
+    queryInput.focus();
+    
+    queryInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+
+// ============ SAMPLE QUERY ============
+function useSampleQuery(query) {
+    document.getElementById('query-input').value = query;
+    document.getElementById('query-input').focus();
+}
+
+// ============ SUBMIT QUERY ============
+async function submitQuery() {
+    const query = document.getElementById('query-input').value.trim();
+    
+    if (!query) {
+        alert('Please enter a query');
+        return;
+    }
+    
+    // Show loading
+    document.getElementById('loading-spinner').style.display = 'block';
+    document.getElementById('response-area').classList.remove('show');
+    document.getElementById('submit-btn').disabled = true;
+    
+    try {
+        const formData = new FormData();
+        formData.append('query', query);
+        formData.append('language', currentLanguage);
+        formData.append('bandwidth_mode', 'medium');
+        if (currentService) {
+            formData.append('service', currentService);
+        }
+        
+        const response = await fetch('/query', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        // Hide loading
+        document.getElementById('loading-spinner').style.display = 'none';
+        document.getElementById('submit-btn').disabled = false;
+        
+        if (data.success) {
+            displayResponse(data);
+        } else {
+            alert('Error: ' + (data.error || 'Query failed'));
+        }
+    } catch (error) {
+        document.getElementById('loading-spinner').style.display = 'none';
+        document.getElementById('submit-btn').disabled = false;
+        alert('Connection error. Please try again.');
+    }
+}
+
+// ============ DISPLAY RESPONSE ============
+function displayResponse(data) {
+    const responseArea = document.getElementById('response-area');
+    const smsBody = document.getElementById('sms-body');
+    const charCount = document.getElementById('char-count');
+    const audioPlayer = document.getElementById('audio-player');
+    
+    // Show response area
+    responseArea.classList.add('show');
+    
+    // Set SMS response
+    const smsText = data.response.content.sms_backup || data.response.content.text;
+    smsBody.textContent = smsText;
+    charCount.textContent = `${smsText.length}/160`;
+    
+    // Set audio
+    if (data.audio_url) {
+        audioPlayer.src = data.audio_url;
+    }
+    
+    // Set metrics
+    document.getElementById('cost-saved').textContent = Math.round(data.cost_saved || 400);
+    document.getElementById('time-saved').textContent = data.time_saved_hours || 3;
+    
+    // Scroll to response
+    responseArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ============ AUDIO CONTROLS ============
+function playAudio() {
+    const audio = document.getElementById('audio-player');
+    audio.play();
+}
+
+function pauseAudio() {
+    const audio = document.getElementById('audio-player');
+    audio.pause();
+}
+
+// ============ ENTER KEY SUBMIT ============
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('pin').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            handleLogin();
+        }
+    });
+    
+    document.getElementById('query-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter' && e.ctrlKey) {
+            submitQuery();
+        }
+    });
+});
+</script>
+{% endblock %}

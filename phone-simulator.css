@@ -1,0 +1,349 @@
+/* phone-simulator.css - Phone mockup specific styles */
+
+/* ============ PHONE CONTAINER ============ */
+.phone-container {
+    perspective: 1000px;
+}
+
+.phone-simulator {
+    width: 380px;
+    height: 750px;
+    background: #1a1a1a;
+    border-radius: 40px;
+    padding: 20px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+    position: relative;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.phone-simulator:hover {
+    transform: translateY(-5px) rotateY(2deg);
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+}
+
+/* ============ PHONE HARDWARE ============ */
+.phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 30px;
+    background: #1a1a1a;
+    border-radius: 0 0 20px 20px;
+    z-index: 10;
+}
+
+.phone-speaker {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 6px;
+    background: #0a0a0a;
+    border-radius: 3px;
+}
+
+.phone-camera {
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    width: 12px;
+    height: 12px;
+    background: #1e3a8a;
+    border-radius: 50%;
+    box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+/* ============ PHONE SCREEN ============ */
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* ============ STATUS BAR ============ */
+.status-bar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.status-bar-left,
+.status-bar-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.status-bar i {
+    font-size: 0.9rem;
+}
+
+/* ============ SCREEN CONTENT ============ */
+.screen-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+.screen-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.screen-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.screen-content::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.3);
+    border-radius: 2px;
+}
+
+/* ============ KEYPAD (FEATURE PHONE STYLE) ============ */
+.phone-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 20px;
+    background: #2a2a2a;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.keypad-button {
+    aspect-ratio: 1;
+    background: #3a3a3a;
+    border: 2px solid #4a4a4a;
+    border-radius: 12px;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.keypad-button:active {
+    transform: scale(0.95);
+    background: #667eea;
+    border-color: #667eea;
+}
+
+.keypad-button:hover {
+    background: #4a4a4a;
+    border-color: #667eea;
+}
+
+.keypad-button.special {
+    background: #667eea;
+    border-color: #764ba2;
+}
+
+/* ============ TYPING INDICATOR ============ */
+.typing-indicator {
+    display: flex;
+    gap: 5px;
+    padding: 10px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background: #667eea;
+    border-radius: 50%;
+    animation: typingAnimation 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typingAnimation {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+    30% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+/* ============ MESSAGE BUBBLES ============ */
+.message-bubble {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    animation: slideInUp 0.3s ease;
+}
+
+.message-bubble.sent {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.message-bubble.received {
+    background: white;
+    color: #1f2937;
+    border: 1px solid #e9ecef;
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============ PHONE BUTTONS ============ */
+.phone-bottom-buttons {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: #2a2a2a;
+    border-radius: 0 0 30px 30px;
+}
+
+.phone-button {
+    width: 50px;
+    height: 50px;
+    background: #3a3a3a;
+    border: 2px solid #4a4a4a;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.phone-button:hover {
+    background: #667eea;
+    border-color: #667eea;
+}
+
+.phone-button:active {
+    transform: scale(0.9);
+}
+
+.phone-button.home {
+    background: #667eea;
+    border-color: #764ba2;
+}
+
+/* ============ SIGNAL STRENGTH ============ */
+.signal-bars {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+}
+
+.signal-bar {
+    width: 3px;
+    background: currentColor;
+}
+
+.signal-bar:nth-child(1) { height: 4px; }
+.signal-bar:nth-child(2) { height: 7px; }
+.signal-bar:nth-child(3) { height: 10px; }
+.signal-bar:nth-child(4) { height: 13px; }
+
+/* ============ BATTERY INDICATOR ============ */
+.battery-indicator {
+    width: 24px;
+    height: 12px;
+    border: 2px solid currentColor;
+    border-radius: 2px;
+    position: relative;
+    display: inline-block;
+}
+
+.battery-indicator::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 0 2px 2px 0;
+}
+
+.battery-level {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    height: calc(100% - 4px);
+    background: currentColor;
+    border-radius: 1px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .phone-simulator {
+        width: 100%;
+        max-width: 380px;
+        height: auto;
+        min-height: 600px;
+    }
+    
+    .screen-content {
+        min-height: 400px;
+    }
+}
+
+/* ============ FEATURE PHONE VARIANT ============ */
+.phone-simulator.feature-phone {
+    width: 280px;
+    height: 520px;
+    border-radius: 25px;
+}
+
+.feature-phone .phone-screen {
+    border-radius: 20px;
+}
+
+.feature-phone .status-bar {
+    font-size: 0.75rem;
+    padding: 8px 12px;
+}
+
+.feature-phone .screen-content {
+    padding: 15px;
+    font-size: 0.9rem;
+}

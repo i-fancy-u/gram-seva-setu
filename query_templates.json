@@ -1,0 +1,170 @@
+{
+  "pm_kisan": {
+    "keywords": [
+      "kisan", "farmer", "subsidy", "payment", "paisa", "installment", "nidhi", "samman", "yojana", "scheme",
+      "money", "amount", "cash", "transfer", "dbt", "benefit", "allowance", "aid", "assistance", "grant",
+      "किसान", "पैसा", "भुगतान", "किस्त", "सम्मान", "निधि", "योजना", "रकम", "राशि", "लाभ", "सहायता",
+      "धन", "अनुदान", "प्रधानमंत्री", "केंद्र", "सरकार", "खाता", "बैंक", "ट्रांसफर",
+      "शेतकरी", "पैसे", "पेमेंट", "हप्ता", "सन्मान", "निधी", "योजना", "रक्कम", "लाभ", "मदत",
+      "सहाय्य", "अनुदान", "पंतप्रधान", "केंद्र", "सरकार", "खाते", "बँक", "हस्तांतरण"
+    ],
+    "sample_queries": [
+      "Mera PM-KISAN ka paisa kab aayega",
+      "Check my PM-KISAN status",
+      "When will I get farmer subsidy",
+      "PM-KISAN payment date",
+      "Kisan samman nidhi balance",
+      "Next installment kab milegi",
+      "किसान सम्मान निधि का स्टेटस",
+      "मेरा किसान का पैसा कहाँ है",
+      "प्रधानमंत्री किसान योजना",
+      "अगली किस्त कब आएगी",
+      "माझे किसान पेमेंट कधी येईल",
+      "पीएम किसान योजना स्थिती",
+      "पुढील हप्ता कधी मिळेल",
+      "शेतकरी सन्मान निधी"
+    ]
+  },
+  "land_records": {
+    "keywords": [
+      "land", "zameen", "bhulekh", "property", "survey", "record", "khasra", "khata", "khatoni", "plot",
+      "ownership", "title", "deed", "document", "registry", "mutation", "area", "acre", "hectare",
+      "खाता", "जमीन", "भूमि", "सर्वेक्षण", "अभिलेख", "खसरा", "खतौनी", "रिकॉर्ड", "संपत्ति", "प्लॉट",
+      "मालिकाना", "नाम", "दस्तावेज", "रजिस्ट्री", "म्यूटेशन", "क्षेत्र", "एकड़", "हेक्टेयर", "नक्शा",
+      "जमीन", "सर्वे", "रेकॉर्ड", "खाते", "संपत्ती", "प्लॉट", "मालकी", "नाव", "कागदपत्र", "नोंदणी",
+      "क्षेत्रफळ", "एकर", "हेक्टर", "नकाशा", "७/१२", "८अ", "महाभूलेख"
+    ],
+    "sample_queries": [
+      "Meri zameen ka record dikhaao",
+      "Check my land records",
+      "Show my property details",
+      "Land ownership status",
+      "Survey number check karna hai",
+      "Khata khatauni dekhna hai",
+      "भूमि अभिलेख देखना है",
+      "मेरी जमीन का रिकॉर्ड",
+      "खसरा खतौनी स्टेटस",
+      "जमीन का नाम किसके है",
+      "सर्वे नंबर चेक करना है",
+      "माझी जमीन पहा",
+      "७/१२ उतारा पाहिजे",
+      "जमिनीचा रेकॉर्ड",
+      "मालकी हक्क कोणाचा"
+    ]
+  },
+  "ration_card": {
+    "keywords": [
+      "ration", "pds", "fair price", "rice", "wheat", "quota", "card", "shop", "fps", "grain", "sugar",
+      "kerosene", "distribution", "monthly", "collect", "stock", "available", "antyodaya", "priority",
+      "राशन", "चावल", "गेहूं", "कार्ड", "दुकान", "कोटा", "वितरण", "मासिक", "संग्रह", "स्टॉक", "उपलब्ध",
+      "अन्त्योदय", "प्राथमिकता", "चीनी", "मिट्टी का तेल", "अनाज", "सरकारी", "सार्वजनिक",
+      "रेशन", "तांदूळ", "गहू", "कार्ड", "दुकान", "वाटप", "मासिक", "संकलन", "साठा", "उपलब्ध",
+      "अंत्योदय", "प्राधान्य", "साखर", "रॉकेल", "धान्य", "सरकारी", "सार्वजनिक", "उचित दर"
+    ],
+    "sample_queries": [
+      "Mera ration kab milega",
+      "Check PDS stock",
+      "When can I collect ration",
+      "Fair price shop stock",
+      "Ration card status check",
+      "Rice wheat available hai kya",
+      "राशन कार्ड स्टेटस",
+      "राशन की दुकान में स्टॉक है",
+      "चावल गेहूं कब मिलेगा",
+      "मेरा कोटा कितना है",
+      "अगला राशन कब मिलेगा",
+      "रेशन कधी मिळेल",
+      "कार्ड स्थिती पहा",
+      "तांदूळ गहू उपलब्ध आहे का",
+      "माझा वाटप किती आहे"
+    ]
+  },
+  "pension": {
+    "keywords": [
+      "pension", "old age", "widow", "disability", "monthly payment", "vrudha", "vidhwa", "divyang",
+      "allowance", "benefit", "senior citizen", "handicapped", "social security", "payment", "amount",
+      "पेंशन", "वृद्धावस्था", "विधवा", "निराधार", "मासिक", "भुगतान", "दिव्यांग", "विकलांग", "वृद्ध",
+      "सामाजिक सुरक्षा", "भत्ता", "राशि", "खाता", "बैंक", "जमा", "सरकारी", "योजना",
+      "पेन्शन", "वृद्ध", "विधवा", "अपंग", "दिव्यांग", "मासिक", "पेमेंट", "भत्ता", "लाभ",
+      "सामाजिक सुरक्षा", "रक्कम", "खाते", "बँक", "जमा", "सरकारी", "योजना", "ज्येष्ठ नागरिक"
+    ],
+    "sample_queries": [
+      "Meri pension ka status",
+      "When will pension arrive",
+      "Check pension payment",
+      "Old age pension status",
+      "Widow pension kab aayegi",
+      "Disability pension check",
+      "पेंशन कब आएगी",
+      "वृद्धावस्था पेंशन स्टेटस",
+      "विधवा पेंशन का पैसा",
+      "मेरी पेंशन खाते में आई",
+      "मासिक भुगतान कब होगा",
+      "पेन्शन स्थिती",
+      "वृद्ध पेन्शन कधी येईल",
+      "विधवा पेन्शन चेक",
+      "माझे पेन्शन खात्यात आले का"
+    ]
+  },
+  "mgnrega": {
+    "keywords": [
+      "mgnrega", "nrega", "work", "job card", "wage", "labor", "mazdoori", "rozgar", "kaam", "project",
+      "payment", "days", "employment", "guarantee", "rural", "gram", "panchayat", "wages", "pending",
+      "काम", "मजदूरी", "रोजगार", "नरेगा", "मनरेगा", "कार्ड", "श्रम", "दिहाड़ी", "भुगतान", "दिन",
+      "परियोजना", "गारंटी", "ग्रामीण", "पंचायत", "वेतन", "लंबित", "बकाया", "100 दिन",
+      "काम", "मजुरी", "रोजगार", "नरेगा", "मनरेगा", "कार्ड", "श्रम", "दिवस", "पेमेंट", "दिवस",
+      "प्रकल्प", "हमी", "ग्रामीण", "पंचायत", "वेतन", "थकबाकी", "येणे बाकी", "100 दिवस"
+    ],
+    "sample_queries": [
+      "MGNREGA ka kaam kab milega",
+      "Check my job card status",
+      "When is next work available",
+      "MGNREGA payment pending",
+      "How many days I worked",
+      "Wage payment kab hoga",
+      "मनरेगा का काम",
+      "नरेगा कार्ड स्थिती",
+      "मेरा काम कब मिलेगा",
+      "कितने दिन काम किया",
+      "मजदूरी का भुगतान कब",
+      "बकाया पेमेंट चेक करना है",
+      "नरेगा कार्ड स्थिती",
+      "काम कधी मिळेल",
+      "किती दिवस काम केले",
+      "मजुरी पेमेंट कधी होणार",
+      "थकबाकी तपासा"
+    ]
+  },
+  "water_complaint": {
+    "keywords": [
+      "water", "paani", "supply", "tap", "complaint", "problem", "sanitation", "toilet", "drainage",
+      "shikayat", "samasya", "issue", "broken", "not working", "dirty", "clean", "repair", "fix",
+      "sewage", "pipeline", "tank", "handpump", "bore", "well", "public", "village", "gram",
+      "पानी", "जल", "शौचालय", "नाली", "शिकायत", "समस्या", "खराब", "टूटा", "गंदा", "साफ", "मरम्मत",
+      "सीवेज", "पाइपलाइन", "टैंक", "हैंडपंप", "बोर", "कुआं", "सार्वजनिक", "गांव", "ग्राम", "आपूर्ति",
+      "पाणी", "स्वच्छता", "शौचालय", "गटार", "तक्रार", "समस्या", "बिघडलेले", "तुटलेले", "घाण",
+      "स्वच्छ", "दुरुस्ती", "गटार", "पाईपलाईन", "टाकी", "हॅण्डपंप", "बोअर", "विहीर", "सार्वजनिक",
+      "गाव", "ग्राम", "पुरवठा", "येत नाही", "बंद", "कचरा"
+    ],
+    "sample_queries": [
+      "Hamare gaon mein paani nahi aa raha",
+      "File water complaint",
+      "No water supply in village",
+      "Toilet not working",
+      "Drainage problem hai",
+      "Tap water dirty hai",
+      "पानी की समस्या है",
+      "हमारे गाँव में पानी नहीं आ रहा",
+      "शौचालय खराब है",
+      "नाली में रुकावट है",
+      "गंदा पानी आ रहा है",
+      "हैंडपंप टूटा है",
+      "पाणी येत नाही",
+      "गावात पाणी पुरवठा नाही",
+      "शौचालय बिघडले आहे",
+      "गटार बंद आहे",
+      "घाणेरडे पाणी येते",
+      "हॅण्डपंप तुटला आहे"
+    ]
+  }
+}

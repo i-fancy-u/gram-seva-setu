@@ -1,0 +1,563 @@
+{% extends "base.html" %}
+
+{% block title %}Gram Seva Setu - Bridging the Governance Divide{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ============ LOADING SCREEN ============ */
+    #loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    
+    #loading-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+    }
+    
+    .loading-icon {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 30px;
+        animation: rotate 2s linear infinite;
+    }
+    
+    .loading-icon i {
+        font-size: 80px;
+        color: white;
+    }
+    
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .loading-text {
+        color: white;
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    
+    .loading-subtext {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+    
+    .loading-progress {
+        width: 300px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+        overflow: hidden;
+    }
+    
+    .loading-progress-bar {
+        width: 0%;
+        height: 100%;
+        background: white;
+        border-radius: 2px;
+        transition: width 0.3s ease;
+    }
+    
+    .loading-status {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.9rem;
+        margin-top: 15px;
+    }
+    
+    /* ============ HERO SECTION ============ */
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 120px 0 80px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+        opacity: 0.3;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        animation: fadeInUp 0.8s ease;
+    }
+    
+    .hero .lead {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+        opacity: 0.95;
+        animation: fadeInUp 1s ease;
+    }
+    
+    .hero .subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+        opacity: 0.85;
+        animation: fadeInUp 1.2s ease;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .cta-button {
+        display: inline-block;
+        padding: 18px 50px;
+        background: white;
+        color: #667eea;
+        font-size: 1.2rem;
+        font-weight: 700;
+        border-radius: 50px;
+        text-decoration: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        animation: fadeInUp 1.4s ease, pulse 2s ease infinite;
+    }
+    
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        color: #667eea;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+        50% { box-shadow: 0 10px 30px rgba(255, 255, 255, 0.5); }
+    }
+    
+    /* ============ PROBLEM SECTION ============ */
+    .problem-section {
+        padding: 80px 0;
+        background: white;
+    }
+    
+    .problem-card {
+        background: #f8f9fa;
+        border-left: 4px solid #dc3545;
+        padding: 30px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .problem-card:hover {
+        transform: translateX(10px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .problem-card h4 {
+        color: #dc3545;
+        margin-bottom: 15px;
+    }
+    
+    /* ============ SOLUTION SECTION ============ */
+    .solution-section {
+        padding: 80px 0;
+        background: linear-gradient(to right, #f8f9fa, #e9ecef);
+    }
+    
+    .feature-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border-top: 4px solid #667eea;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px auto;
+        font-size: 40px;
+        color: white;
+    }
+    
+    .feature-card h3 {
+        color: #667eea;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+    
+    /* ============ STATS SECTION ============ */
+    .stats-section {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    .stat-card {
+        text-align: center;
+        padding: 30px;
+    }
+    
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        display: block;
+        margin-bottom: 10px;
+    }
+    
+    .stat-label {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+    
+    /* ============ CTA SECTION ============ */
+    .cta-section {
+        padding: 80px 0;
+        background: white;
+        text-align: center;
+    }
+    
+    .cta-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: #667eea;
+    }
+    
+    .demo-credentials {
+        background: #f8f9fa;
+        border: 2px dashed #667eea;
+        border-radius: 10px;
+        padding: 30px;
+        display: inline-block;
+        margin-top: 30px;
+    }
+    
+    .demo-credentials h4 {
+        color: #667eea;
+        margin-bottom: 20px;
+    }
+    
+    .credential-item {
+        font-size: 1.3rem;
+        margin: 10px 0;
+        font-family: 'Courier New', monospace;
+    }
+    
+    .credential-item strong {
+        color: #667eea;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loading-screen">
+    <div class="loading-icon">
+        <i class="bi bi-phone"></i>
+    </div>
+    <div class="loading-text">Gram Seva Setu</div>
+    <div class="loading-subtext">Bridging the Governance Divide</div>
+    <div class="loading-progress">
+        <div class="loading-progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="loading-status" id="loading-status">Initializing services...</div>
+</div>
+
+<!-- ============ HERO SECTION ============ -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center hero-content">
+            <div class="col-lg-7">
+                <h1>Government Services<br>on Any Phone</h1>
+                <p class="lead">No smartphone. No internet. No barriers.</p>
+                <p class="subtitle">
+                    <i class="bi bi-check-circle-fill"></i> Works on ₹500 feature phones<br>
+                    <i class="bi bi-check-circle-fill"></i> Voice-based (no reading required)<br>
+                    <i class="bi bi-check-circle-fill"></i> Access from home (no kiosk needed)
+                </p>
+                <a href="{{ url_for('demo') }}" class="cta-button">
+                    <i class="bi bi-play-circle"></i> Try Live Demo
+                </a>
+            </div>
+            <div class="col-lg-5">
+                <div class="text-center">
+                    <i class="bi bi-phone" style="font-size: 250px; opacity: 0.2;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PROBLEM SECTION ============ -->
+<section class="problem-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold mb-3">The Problem</h2>
+            <p class="lead text-muted">45% of rural India is excluded from digital governance</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="problem-card">
+                    <h4><i class="bi bi-signal"></i> Connectivity Barrier</h4>
+                    <p>Government portals require high-speed 4G internet. 67% of rural areas have only 2G/3G access.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="problem-card">
+                    <h4><i class="bi bi-book"></i> Literacy Barrier</h4>
+                    <p>Official portals are text-heavy and complex. 26% of rural citizens are illiterate and cannot navigate them.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="problem-card">
+                    <h4><i class="bi bi-phone-fill"></i> Digital Fluency Barrier</h4>
+                    <p>CAPTCHA, OTP, and multi-step forms require digital skills that elderly rural users don't have.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <div class="alert alert-danger d-inline-block" style="font-size: 1.2rem;">
+                <strong>Result:</strong> Rural citizens pay ₹50-100 at kiosks + 3 hours travel time for simple queries
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SOLUTION SECTION ============ -->
+<section class="solution-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 fw-bold mb-3">Our Solution</h2>
+            <p class="lead text-muted">Adaptive, voice-first platform that works everywhere</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-reception-4"></i>
+                    </div>
+                    <h3>Adaptive Bandwidth</h3>
+                    <p>Automatically switches between 4G (rich UI), 3G (simplified), and 2G (SMS-only) modes based on your network speed.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-mic-fill"></i>
+                    </div>
+                    <h3>Voice-First Design</h3>
+                    <p>Speaks responses back in Hindi, English, or Marathi. No reading required. Works for 100% illiterate users.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-lock-fill"></i>
+                    </div>
+                    <h3>Simple PIN Auth</h3>
+                    <p>No OTP needed. Works offline. 4-digit PIN like ATM. Saves ₹0.20 per authentication.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-layers-fill"></i>
+                    </div>
+                    <h3>6 Services in One</h3>
+                    <p>PM-KISAN, Land Records, Ration Card, Pension, MGNREGA, and Grievances - all accessible via one toll-free number.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-currency-rupee"></i>
+                    </div>
+                    <h3>₹0.10 Per Query</h3>
+                    <p>Cost: ₹0.10 (SMS) vs ₹50-100 (kiosk). Save ₹400 per query. No travel needed.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h3>500M+ Reach</h3>
+                    <p>Works on any feature phone. Reaches 500 million rural users who don't have smartphones.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ STATS SECTION ============ -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <span class="stat-number" data-target="400">0</span>
+                    <span class="stat-label">Rupees Saved Per Query</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <span class="stat-number" data-target="3">0</span>
+                    <span class="stat-label">Hours Saved Per Query</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <span class="stat-number" data-target="99">0</span>
+                    <span class="stat-label">% Data Savings vs Portals</span>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <span class="stat-number" data-target="500">0</span>
+                    <span class="stat-label">Million Users Reachable</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CTA SECTION ============ -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to See It in Action?</h2>
+        <p class="lead text-muted mb-4">Try our interactive demo with real government services</p>
+        
+        <a href="{{ url_for('demo') }}" class="cta-button">
+            <i class="bi bi-play-circle-fill"></i> Launch Demo
+        </a>
+        
+        <div class="demo-credentials">
+            <h4><i class="bi bi-key-fill"></i> Demo Credentials</h4>
+            <div class="credential-item">
+                <strong>Phone:</strong> 9876543210
+            </div>
+            <div class="credential-item">
+                <strong>PIN:</strong> 1234
+            </div>
+            <p class="text-muted mt-3 mb-0">
+                <small>Pre-loaded with PM-KISAN, Land Records, and MGNREGA data</small>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ============ LOADING SCREEN ============
+window.addEventListener('load', function() {
+    const loadingScreen = document.getElementById('loading-screen');
+    const progressBar = document.getElementById('progress-bar');
+    const loadingStatus = document.getElementById('loading-status');
+    
+    const steps = [
+        { progress: 20, status: 'Loading voice services...' },
+        { progress: 40, status: 'Initializing translation engine...' },
+        { progress: 60, status: 'Connecting to government APIs...' },
+        { progress: 80, status: 'Preparing adaptive interface...' },
+        { progress: 100, status: 'Ready!' }
+    ];
+    
+    let currentStep = 0;
+    
+    const loadingInterval = setInterval(() => {
+        if (currentStep < steps.length) {
+            const step = steps[currentStep];
+            progressBar.style.width = step.progress + '%';
+            loadingStatus.textContent = step.status;
+            currentStep++;
+        } else {
+            clearInterval(loadingInterval);
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+            }, 500);
+        }
+    }, 400);
+});
+
+// ============ ANIMATED COUNTERS ============
+function animateCounter(element) {
+    const target = parseInt(element.getAttribute('data-target'));
+    const duration = 2000; // 2 seconds
+    const step = target / (duration / 16); // 60fps
+    let current = 0;
+    
+    const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+            element.textContent = target;
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current);
+        }
+    }, 16);
+}
+
+// Trigger counters when stats section is visible
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const counters = entry.target.querySelectorAll('.stat-number');
+            counters.forEach(counter => animateCounter(counter));
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
+
+const statsSection = document.querySelector('.stats-section');
+if (statsSection) {
+    observer.observe(statsSection);
+}
+</script>
+{% endblock %}

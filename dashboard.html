@@ -1,0 +1,660 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Gram Seva Setu{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ============ DASHBOARD LAYOUT ============ */
+    .dashboard-container {
+        padding: 60px 0;
+        background: #f8f9fa;
+        min-height: 100vh;
+    }
+    
+    .dashboard-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .dashboard-header h1 {
+        margin: 0 0 10px 0;
+        font-weight: 800;
+    }
+    
+    .dashboard-header p {
+        margin: 0;
+        opacity: 0.9;
+    }
+    
+    /* ============ STAT CARDS ============ */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .stat-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: white;
+        margin-bottom: 15px;
+    }
+    
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #1f2937;
+        margin: 10px 0;
+        font-family: 'Courier New', monospace;
+    }
+    
+    .stat-label {
+        font-size: 0.95rem;
+        color: #6b7280;
+        font-weight: 600;
+    }
+    
+    .stat-change {
+        font-size: 0.85rem;
+        margin-top: 8px;
+    }
+    
+    .stat-change.positive {
+        color: #10b981;
+    }
+    
+    .stat-change.negative {
+        color: #ef4444;
+    }
+    
+    /* ============ CHART CARDS ============ */
+    .chart-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+    }
+    
+    .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e9ecef;
+    }
+    
+    .chart-header h3 {
+        margin: 0;
+        color: #1f2937;
+        font-weight: 700;
+    }
+    
+    .chart-filter {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .filter-btn {
+        padding: 8px 16px;
+        border: 2px solid #e9ecef;
+        background: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    
+    .filter-btn.active {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+    }
+    
+    .filter-btn:hover {
+        border-color: #667eea;
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+    }
+    
+    /* ============ RECENT QUERIES TABLE ============ */
+    .queries-table {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+    
+    .table-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px 30px;
+    }
+    
+    .table-header h3 {
+        margin: 0;
+        font-weight: 700;
+    }
+    
+    .table-responsive {
+        max-height: 500px;
+        overflow-y: auto;
+    }
+    
+    .queries-table table {
+        width: 100%;
+        margin: 0;
+    }
+    
+    .queries-table thead {
+        background: #f8f9fa;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    
+    .queries-table th {
+        padding: 15px 20px;
+        text-align: left;
+        font-weight: 700;
+        color: #1f2937;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        border-bottom: 2px solid #e9ecef;
+    }
+    
+    .queries-table td {
+        padding: 15px 20px;
+        border-bottom: 1px solid #e9ecef;
+        color: #4b5563;
+    }
+    
+    .queries-table tbody tr:hover {
+        background: #f8f9fa;
+    }
+    
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+    
+    .status-badge.success {
+        background: #d1fae5;
+        color: #065f46;
+    }
+    
+    .status-badge.failed {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+    
+    .service-tag {
+        padding: 4px 10px;
+        background: #e0e7ff;
+        color: #3730a3;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    /* ============ IMPACT SUMMARY ============ */
+    .impact-summary {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+    
+    .impact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-top: 20px;
+    }
+    
+    .impact-item {
+        text-align: center;
+    }
+    
+    .impact-value {
+        font-size: 3rem;
+        font-weight: 800;
+        display: block;
+        margin-bottom: 8px;
+    }
+    
+    .impact-label {
+        font-size: 1rem;
+        opacity: 0.95;
+    }
+    
+    /* ============ REFRESH BUTTON ============ */
+    .refresh-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+    
+    .refresh-btn:hover {
+        transform: scale(1.1) rotate(180deg);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+    }
+    
+    /* ============ LOADING STATE ============ */
+    .skeleton {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes loading {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1><i class="bi bi-graph-up"></i> Analytics Dashboard</h1>
+            <p>Real-time insights into Gram Seva Setu usage and impact</p>
+        </div>
+        
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-chat-dots-fill"></i>
+                </div>
+                <div class="stat-label">Total Queries</div>
+                <div class="stat-value" data-target="{{ stats.total_queries }}">0</div>
+                <div class="stat-change positive">
+                    <i class="bi bi-arrow-up"></i> +12% from last week
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div class="stat-label">Successful Queries</div>
+                <div class="stat-value" data-target="{{ stats.successful_queries }}">0</div>
+                <div class="stat-change positive">
+                    <i class="bi bi-arrow-up"></i> {{ (stats.successful_queries / stats.total_queries * 100) | round(1) if stats.total_queries > 0 else 0 }}% success rate
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-clock-fill"></i>
+                </div>
+                <div class="stat-label">Avg Response Time</div>
+                <div class="stat-value">{{ (stats.avg_response_time_ms / 1000) | round(2) }}s</div>
+                <div class="stat-change positive">
+                    <i class="bi bi-arrow-down"></i> 15% faster
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <div class="stat-label">Active Users</div>
+                <div class="stat-value" data-target="{{ recent_queries | length }}">0</div>
+                <div class="stat-change positive">
+                    <i class="bi bi-arrow-up"></i> Growing daily
+                </div>
+            </div>
+        </div>
+        
+        <!-- Impact Summary -->
+        <div class="impact-summary">
+            <h2><i class="bi bi-trophy-fill"></i> Impact Summary</h2>
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <span class="impact-value">₹{{ cost_savings.savings | round(0) | int }}</span>
+                    <span class="impact-label">Total Savings</span>
+                </div>
+                <div class="impact-item">
+                    <span class="impact-value">{{ (time_savings.savings_hours / 24) | round(0) | int }}</span>
+                    <span class="impact-label">Days Saved</span>
+                </div>
+                <div class="impact-item">
+                    <span class="impact-value">{{ ((1 - cost_savings.our_cost / cost_savings.kiosk_cost) * 100) | round(1) }}%</span>
+                    <span class="impact-label">Cost Reduction</span>
+                </div>
+                <div class="impact-item">
+                    <span class="impact-value">100%</span>
+                    <span class="impact-label">Accessibility</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Charts Row -->
+        <div class="row">
+            <!-- Service Distribution Chart -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="bi bi-pie-chart-fill"></i> Queries by Service</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="serviceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Language Distribution Chart -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="bi bi-translate"></i> Queries by Language</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="languageChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bandwidth Distribution Chart -->
+        <div class="row">
+            <div class="col-12 mb-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="bi bi-speedometer"></i> Bandwidth Mode Distribution</h3>
+                        <div class="chart-filter">
+                            <button class="filter-btn active">All Time</button>
+                            <button class="filter-btn">Today</button>
+                            <button class="filter-btn">This Week</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="bandwidthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Queries Table -->
+        <div class="queries-table">
+            <div class="table-header">
+                <h3><i class="bi bi-list-ul"></i> Recent Queries</h3>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>User</th>
+                            <th>Service</th>
+                            <th>Language</th>
+                            <th>Response Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if recent_queries %}
+                            {% for query in recent_queries %}
+                            <tr>
+                                <td>{{ query.timestamp }}</td>
+                                <td>{{ query.name }}</td>
+                                <td>
+                                    <span class="service-tag">{{ query.service }}</span>
+                                </td>
+                                <td>{{ query.language | upper }}</td>
+                                <td>{{ query.response_time_ms }}ms</td>
+                                <td>
+                                    <span class="status-badge {{ query.status }}">
+                                        {{ query.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    No queries yet. Try the <a href="{{ url_for('demo') }}">demo</a> to generate data!
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Refresh Button -->
+<button class="refresh-btn" onclick="location.reload()" title="Refresh Dashboard">
+    <i class="bi bi-arrow-clockwise"></i>
+</button>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ============ ANIMATED COUNTERS ============
+function animateCounter(element) {
+    const target = parseInt(element.getAttribute('data-target'));
+    const duration = 2000;
+    const step = target / (duration / 16);
+    let current = 0;
+    
+    const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+            element.textContent = target.toLocaleString();
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current).toLocaleString();
+        }
+    }, 16);
+}
+
+// Animate counters on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const counters = document.querySelectorAll('.stat-value[data-target]');
+    counters.forEach(counter => animateCounter(counter));
+});
+
+// ============ CHARTS ============
+// Service Distribution Chart (Doughnut)
+const serviceCtx = document.getElementById('serviceChart');
+if (serviceCtx) {
+    const serviceData = JSON.parse('{{ stats.queries_by_service | tojson | safe }}');
+    
+    new Chart(serviceCtx, {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(serviceData).map(k => k.replace('_', ' ').toUpperCase()),
+            datasets: [{
+                data: Object.values(serviceData),
+                backgroundColor: [
+                    '#667eea',
+                    '#764ba2',
+                    '#f093fb',
+                    '#4facfe',
+                    '#43e97b',
+                    '#fa709a'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        padding: 15,
+                        font: {
+                            size: 12,
+                            weight: '600'
+                        }
+                    }
+                }
+            },
+            animation: {
+                animateRotate: true,
+                animateScale: true
+            }
+        }
+    });
+}
+
+// Language Distribution Chart (Bar)
+const languageCtx = document.getElementById('languageChart');
+if (languageCtx) {
+    const languageData = JSON.parse('{{ stats.queries_by_language | tojson | safe }}');
+
+    
+    new Chart(languageCtx, {
+        type: 'bar',
+        data: {
+            labels: Object.keys(languageData).map(k => k.toUpperCase()),
+            datasets: [{
+                label: 'Queries',
+                data: Object.values(languageData),
+                backgroundColor: 'rgba(102, 126, 234, 0.8)',
+                borderColor: '#667eea',
+                borderWidth: 2,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            },
+            animation: {
+                duration: 1500,
+                easing: 'easeInOutQuart'
+            }
+        }
+    });
+}
+
+// Bandwidth Distribution Chart (Horizontal Bar)
+const bandwidthCtx = document.getElementById('bandwidthChart');
+if (bandwidthCtx) {
+    const bandwidthData = JSON.parse('{{ stats.queries_by_bandwidth | tojson | safe }}');
+    
+    new Chart(bandwidthCtx, {
+        type: 'bar',
+        data: {
+            labels: ['High (4G)', 'Medium (3G)', 'Low (2G)'],
+            datasets: [{
+                label: 'Queries',
+                data: [bandwidthData.high, bandwidthData.medium, bandwidthData.low],
+                backgroundColor: [
+                    'rgba(16, 185, 129, 0.8)',
+                    'rgba(251, 191, 36, 0.8)',
+                    'rgba(239, 68, 68, 0.8)'
+                ],
+                borderColor: [
+                    '#10b981',
+                    '#fbbf24',
+                    '#ef4444'
+                ],
+                borderWidth: 2,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            },
+            animation: {
+                duration: 1500,
+                easing: 'easeInOutQuart'
+            }
+        }
+    });
+}
+</script>
+{% endblock %}

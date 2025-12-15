@@ -1,0 +1,53 @@
+{
+  "authentication": {
+    "enter_phone": {
+      "hi": "कृपया अपना 10 अंकों का फ़ोन नंबर दर्ज करें:",
+      "en": "Please enter your 10-digit phone number:",
+      "mr": "कृपया तुमचा १०-अंकी फोन नंबर प्रविष्ट करा:"
+    },
+    "enter_pin": {
+      "hi": "कृपया अपना 4 अंकों का पिन दर्ज करें:",
+      "en": "Please enter your 4-digit PIN:",
+      "mr": "कृपया तुमचा ४-अंकी पिन प्रविष्ट करा:"
+    },
+    "login_button": {
+      "hi": "लॉगिन करें",
+      "en": "Login",
+      "mr": "लॉग इन करा"
+    },
+    "auth_success": {
+      "hi": "नमस्ते {name}! ग्राम सेवा सेतु में आपका स्वागत है।",
+      "en": "Namaste {name}! Welcome to Gram Seva Setu.",
+      "mr": "नमस्ते {name}! ग्राम सेवा सेतूमध्ये तुमचे स्वागत आहे."
+    }
+  },
+  "errors": {
+    "auth_failed": {
+      "hi": "लॉगिन असफल रहा। कृपया फ़ोन नंबर या पिन जांचें।",
+      "en": "Login failed. Please check your phone number or PIN.",
+      "mr": "लॉगिन अयशस्वी झाले. कृपया तुमचा फोन नंबर किंवा पिन तपासा."
+    },
+    "not_enrolled": {
+      "hi": "माफ़ कीजिये, आप {service} सेवा के लिए पंजीकृत नहीं हैं। अधिक जानकारी के लिए, अपने ग्राम सेवक से संपर्क करें।",
+      "en": "Sorry, you are not enrolled in the {service} service. Please contact your Gram Sevak for more information.",
+      "mr": "माफ करा, तुम्ही {service} सेवेसाठी नोंदणीकृत नाही. अधिक माहितीसाठी, तुमच्या ग्रामसेवकांशी संपर्क साधा."
+    }
+  },
+  "service": {
+    "pm_kisan": {
+      "hi": "पीएम-किसान (किसान सब्सिडी)",
+      "en": "PM-KISAN (Farmer Subsidy)",
+      "mr": "पीएम-किसान (शेतकरी अनुदान)"
+    },
+    "land_records": {
+      "hi": "भूलेख (जमीन रिकॉर्ड)",
+      "en": "Land Records (Bhulekh)",
+      "mr": "भूलेख (जमीन रेकॉर्ड)"
+    },
+    "water_complaint": {
+      "hi": "जल/स्वच्छता शिकायत",
+      "en": "Water/Sanitation Complaint",
+      "mr": "पाणी/स्वच्छता तक्रार"
+    }
+  }
+}

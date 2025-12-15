@@ -1,0 +1,64 @@
+{
+  "users": {
+    "9876543210": {
+      "name": "Ramesh Kumar",
+      "pin_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+      "language": "hi",
+      "village": "Pilani",
+      "district": "Jhunjhunu",
+      "state": "Rajasthan",
+      "aadhaar_last4": "5678",
+      "services_enrolled": ["pm_kisan", "land_records", "mgnrega"],
+      "can_file_grievances": true,
+      "registered_date": "2024-01-15"
+    },
+    "9988776655": {
+      "name": "Sushila Devi",
+      "pin_hash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "language": "hi",
+      "village": "Gumla",
+      "district": "Gumla",
+      "state": "Jharkhand",
+      "aadhaar_last4": "1234",
+      "services_enrolled": ["pension", "ration_card"],
+      "can_file_grievances": true,
+      "registered_date": "2024-02-20"
+    },
+    "8765432109": {
+      "name": "Suresh Patil",
+      "pin_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+      "language": "mr",
+      "village": "Parbhani",
+      "district": "Parbhani",
+      "state": "Maharashtra",
+      "aadhaar_last4": "9876",
+      "services_enrolled": ["pm_kisan", "land_records", "ration_card"],
+      "can_file_grievances": true,
+      "registered_date": "2024-03-10"
+    },
+    "7654321098": {
+      "name": "Lakshmi Bai",
+      "pin_hash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "language": "mr",
+      "village": "Solapur",
+      "district": "Solapur",
+      "state": "Maharashtra",
+      "aadhaar_last4": "4321",
+      "services_enrolled": ["ration_card", "pension"],
+      "can_file_grievances": true,
+      "registered_date": "2024-04-05"
+    },
+    "9123456780": {
+      "name": "Ravi Sharma",
+      "pin_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+      "language": "en",
+      "village": "Ranchi",
+      "district": "Ranchi",
+      "state": "Jharkhand",
+      "aadhaar_last4": "5555",
+      "services_enrolled": ["pm_kisan", "mgnrega"],
+      "can_file_grievances": true,
+      "registered_date": "2024-05-12"
+    }
+  }
+}

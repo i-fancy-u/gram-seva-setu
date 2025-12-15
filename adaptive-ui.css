@@ -1,0 +1,240 @@
+/* adaptive-ui.css - Bandwidth-based UI modes */
+
+/* ============ BASE BODY CLASSES ============ */
+body.mode-high,
+body.mode-medium,
+body.mode-low {
+    transition: all 0.3s ease;
+}
+
+/* ============ HIGH BANDWIDTH MODE (4G) ============ */
+body.mode-high {
+    background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+}
+
+.mode-high .full-content {
+    display: block;
+}
+
+.mode-high .simplified-content {
+    display: none;
+}
+
+.mode-high .text-only-content {
+    display: none;
+}
+
+.mode-high img {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+.mode-high .animated-element {
+    animation: fadeInUp 0.8s ease;
+}
+
+.mode-high .gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.mode-high .shadow-effect {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ============ MEDIUM BANDWIDTH MODE (3G) ============ */
+body.mode-medium {
+    background: #f8f9fa;
+}
+
+.mode-medium .full-content {
+    display: none;
+}
+
+.mode-medium .simplified-content {
+    display: block;
+}
+
+.mode-medium .text-only-content {
+    display: none;
+}
+
+.mode-medium img {
+    display: none;
+}
+
+.mode-medium .animated-element {
+    animation: none;
+}
+
+.mode-medium .gradient-bg {
+    background: #667eea;
+}
+
+.mode-medium .shadow-effect {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mode-medium .card {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ============ LOW BANDWIDTH MODE (2G) ============ */
+body.mode-low {
+    background: white;
+}
+
+.mode-low .full-content {
+    display: none;
+}
+
+.mode-low .simplified-content {
+    display: none;
+}
+
+.mode-low .text-only-content {
+    display: block;
+}
+
+.mode-low * {
+    animation: none !important;
+    transition: none !important;
+}
+
+.mode-low img,
+.mode-low video,
+.mode-low iframe {
+    display: none !important;
+}
+
+.mode-low .gradient-bg {
+    background: #667eea;
+}
+
+.mode-low .shadow-effect {
+    box-shadow: none;
+}
+
+.mode-low .card {
+    border: 1px solid #e9ecef;
+    box-shadow: none;
+}
+
+/* ============ NETWORK BANNER STYLES ============ */
+.network-banner {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    padding: 10px;
+    text-align: center;
+    z-index: 1040;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: none;
+}
+
+.network-banner.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+.network-banner.high {
+    background: #10b981;
+    color: white;
+}
+
+.network-banner.medium {
+    background: #f59e0b;
+    color: white;
+}
+
+.network-banner.low {
+    background: #ef4444;
+    color: white;
+}
+
+/* ============ CONTENT OPTIMIZATION ============ */
+.mode-low .hero {
+    padding: 60px 0 40px 0;
+}
+
+.mode-low h1 {
+    font-size: 2rem;
+}
+
+.mode-low h2 {
+    font-size: 1.5rem;
+}
+
+.mode-low .lead {
+    font-size: 1rem;
+}
+
+.mode-medium .hero {
+    padding: 80px 0 60px 0;
+}
+
+/* ============ ADAPTIVE IMAGES ============ */
+.adaptive-image {
+    width: 100%;
+    height: auto;
+}
+
+.mode-high .adaptive-image {
+    display: block;
+}
+
+.mode-medium .adaptive-image,
+.mode-low .adaptive-image {
+    display: none;
+}
+
+/* ============ ADAPTIVE TEXT ============ */
+.full-text {
+    display: block;
+}
+
+.mode-low .full-text {
+    display: none;
+}
+
+.summary-text {
+    display: none;
+}
+
+.mode-low .summary-text {
+    display: block;
+}
+
+/* ============ DATA USAGE INDICATOR ============ */
+.data-usage-indicator {
+    position: fixed;
+    bottom: 80px;
+    right: 30px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    font-size: 0.85rem;
+    z-index: 1000;
+    display: none;
+}
+
+.data-usage-indicator.show {
+    display: block;
+}
+
+.data-saved {
+    color: #10b981;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
